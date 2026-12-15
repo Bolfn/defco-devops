@@ -1,0 +1,39 @@
+resources:
+  jobs:
+    flight_delays_job:
+      name: Flight delays (bundles)
+      tasks:
+        - task_key: Flight_delays
+          disabled: false
+          email_notifications: {}
+          environment_key: Default
+          notebook_task:
+            base_parameters:
+              catalog: nandor_bolf_datapao_junior_cohort
+              table_prefix: bundle
+              target_schema: dev
+            notebook_path: ../src/Flight Delays for bundle.py
+            source: WORKSPACE
+          run_if: ALL_SUCCESS
+          timeout_seconds: 0
+          webhook_notifications: {}
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: target_schema
+          default: ${var.schema}
+        - name: table_prefix
+          default: ""
+      email_notifications:
+        no_alert_for_skipped_runs: false
+      environments:
+        - environment_key: Default
+          spec:
+            environment_version: "6"
+      max_concurrent_runs: 1
+      parent_path: /Workspace/Users/nandor.bolf@datapao.com
+      performance_target: PERFORMANCE_OPTIMIZED
+      queue:
+        enabled: true
+      timeout_seconds: 0
+      webhook_notifications: {}
