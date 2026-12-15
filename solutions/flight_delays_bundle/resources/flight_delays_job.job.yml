@@ -1,0 +1,22 @@
+resources:
+  jobs:
+    flight_delays_job:
+      name: Flight delays
+      # As clicked in notebook 01: daily at 06:00, paused. Start runs with "bundle run" or Run now.
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: UTC
+        pause_status: PAUSED
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: target_schema
+          default: ${var.schema}
+        # Empty: the bundle's tables have no manual_ prefix
+        - name: table_prefix
+          default: ""
+      tasks:
+        # No cluster settings, so the task runs on serverless compute
+        - task_key: flight_delays
+          notebook_task:
+            notebook_path: ../src/Flight Delays for bundle.py

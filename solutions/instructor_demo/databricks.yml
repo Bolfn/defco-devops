@@ -1,0 +1,61 @@
+# Instructor demo (optional last part of notebook 05): a bundle closer to a real project.
+# - a multi-task job with a quality gate that branches (condition task)
+# - a Python wheel that the bundle builds and installs on serverless compute
+# - dynamic parameters: job parameters, dynamic value references and task values
+# - serverless compute everywhere, two real unit tests
+# Before you deploy, replace every value that starts with "your" or "you@".
+bundle:
+  name: flight_ops_demo
+
+include:
+  - resources/*.yml
+
+# "bundle deploy" builds the wheel first, with uv, and uploads it with the other files
+artifacts:
+  flight_ops_wheel:
+    type: whl
+    build: uv build --wheel
+    path: .
+
+variables:
+  catalog:
+    description: The catalog to write to
+  schema:
+    description: The schema to write to
+  max_bad_share:
+    description: Highest share of unusable source rows the quality gate lets through
+    default: "0.05"
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://your-workspace.cloud.databricks.com
+    variables:
+      catalog: your_catalog
+      schema: dev
+
+  prod:
+    mode: production
+    workspace:
+      host: https://your-workspace.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: your_catalog
+      schema: prod
+      # Stricter in production
+      max_bad_share: "0.02"
+    # Every resource deployed to prod gets these tags, for cost reports and search
+    presets:
+      tags:
+        environment: prod
+    resources:
+      jobs:
+        flight_ops_job:
+          # The schedule runs only in prod; development mode pauses it in dev anyway
+          schedule:
+            pause_status: UNPAUSED
+    permissions:
+      - user_name: you@example.com
+        level: CAN_MANAGE

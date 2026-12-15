@@ -1,0 +1,18 @@
+[project]
+name = "flight_delays"
+version = "0.1.0"
+description = "The steps of the Flight delays job, with unit tests"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+# The same versions as the course Codespace (.devcontainer/post-create.sh)
+dev = [
+    "pyspark==4.0.5",
+    "pytest==9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The tests import the package from src/, the same folder the job's notebook imports it from
+pythonpath = ["src"]

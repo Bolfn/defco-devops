@@ -1,0 +1,30 @@
+// The Codespace for Applied DevOps for Data Engineering.
+// Every Codespace opened on this repository, or on a copy of it, is built from this file.
+// Tool versions are pinned in post-create.sh. See codespace-setup.md in the course module.
+{
+  "name": "Applied DevOps for Data Engineering",
+
+  // Python 3.12, the version of the Databricks serverless environment.
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+
+  "features": {
+    // Java runs the local Spark session for the tests in solutions/flight_delays_bundle.
+    "ghcr.io/devcontainers/features/java:1": { "version": "17" },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  // The smallest machine: 2 cores and 8 GB of memory. It uses the free quota at the lowest rate.
+  "hostRequirements": { "cpus": 2 },
+
+  // Databricks CLI, uv, pyspark and pytest, at pinned versions.
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "redhat.vscode-yaml"
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+resources:
+  jobs:
+    capstone_job:
+      name: Flight delays capstone
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: target_schema
+          default: ${var.schema}
+      tasks:
+        # No cluster settings, so both tasks run on serverless compute
+        - task_key: bronze_to_silver
+          notebook_task:
+            notebook_path: ../src/nb1_bronze_to_silver.py
+        - task_key: silver_to_gold
+          # NB2 reads the silver table that NB1 writes, so it starts only after NB1 succeeded
+          depends_on:
+            - task_key: bronze_to_silver
+          notebook_task:
+            notebook_path: ../src/nb2_silver_to_gold.py

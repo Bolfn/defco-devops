@@ -1,0 +1,24 @@
+# Deploys the bundle to prod and runs the job there on every push to main, signed in as the shared service principal
+# (notebook 04). GitHub runs workflows only from .github/workflows/ at the repository root: notebook 04
+# puts this file there.
+name: Deploy to prod
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+    defaults:
+      run:
+        working-directory: flight_delays
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - run: databricks bundle deploy -t prod
+      - run: databricks bundle run -t prod flight_delays_job
