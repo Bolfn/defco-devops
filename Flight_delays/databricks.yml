@@ -32,7 +32,7 @@ targets:
     workspace:
       host: https://dbc-28dc2837-d597.cloud.databricks.com
       # We explicitly deploy to /Workspace/Users/nandor.bolf@datapao.com to make sure we only have a single copy.
-      root_path: /Workspace/Users/nandor.bolf@datapao.com/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Users/nandor.bolf@datapao.com/.bundle/Flight_delays
     presets:
       name_prefix: "[prod ${var.catalog}] "
     run_as:
